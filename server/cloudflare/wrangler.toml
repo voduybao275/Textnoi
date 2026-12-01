@@ -1,0 +1,9 @@
+name = "textnoi-api"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# Điền database_id lấy từ lệnh: npx wrangler d1 create textnoi
+[[d1_databases]]
+binding = "DB"
+database_name = "textnoi"
+database_id = "DAN_DATABASE_ID_VAO_DAY"

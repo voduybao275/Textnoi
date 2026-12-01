@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Text Nổi</string>
+    <string name="tagline">Hiển thị chữ nổi trên mọi ứng dụng</string>
+
+    <string name="label_content">Nội dung hiển thị</string>
+    <string name="label_edit">Sửa nội dung đang chọn</string>
+    <string name="hint_content">Nhập chữ bạn muốn hiển thị…</string>
+    <string name="default_text">Xin chào 👋\nKéo chữ để di chuyển</string>
+    <string name="add_content">＋ Thêm nội dung</string>
+    <string name="new_content">Nội dung mới</string>
+    <string name="empty_content">(Trống)</string>
+
+    <string name="label_sync">Đồng bộ MySQL</string>
+    <string name="hint_api_url">http://10.0.2.2:8080/api.php (local) hoặc https://…/api.php</string>
+    <string name="default_api_url" translatable="false">https://extnoi-api.vdbao-zn.workers.dev/?key=bbf9460420440fe81b28131853608a12</string>
+    <string name="sync_pull">⬇ Tải về</string>
+    <string name="sync_push">⬆ Lưu lên</string>
+    <string name="sync_note">Mặc định: Cloudflare Workers (URL đã kèm khoá). Local thay bằng http://10.0.2.2:8080/api.php. “Lưu lên” ghi danh sách lên máy chủ; “Tải về” thay danh sách bằng dữ liệu máy chủ.</string>
+    <string name="sync_need_url">Hãy nhập URL máy chủ API trước</string>
+    <string name="sync_empty_remote">Máy chủ chưa có nội dung</string>
+    <string name="sync_pulled">Đã tải %1$d nội dung từ máy chủ</string>
+    <string name="sync_pushed">Đã lưu %1$d nội dung lên máy chủ</string>
+    <string name="sync_error">Lỗi đồng bộ: %1$s</string>
+    <string name="sync_error_network">Không kết nối được máy chủ</string>
+
+    <string name="label_marquee">Chạy chữ liên tục</string>
+    <string name="label_text_color">Màu chữ</string>
+    <string name="label_bg_color">Màu nền</string>
+    <string name="label_preview">Xem trước</string>
+    <string name="format_size">Cỡ chữ: %1$d</string>
+    <string name="format_opacity">Độ đậm nền: %1$d%%</string>
+    <string name="format_speed">Tốc độ chữ: %1$d</string>
+
+    <string name="turn_on">BẬT CHỮ NỔI</string>
+    <string name="turn_off">TẮT CHỮ NỔI</string>
+    <string name="permission_needed">Cần cấp quyền “Hiển thị trên ứng dụng khác” để bật chữ nổi. Nhấn để mở cài đặt.</string>
+    <string name="tip">Mẹo: kéo chữ để di chuyển • chạm vào chữ để hiện nút ‹ › (đổi nội dung), ✎ (sửa) và ✕ (tắt).</string>
+    <string name="toast_started">Đã bật chữ nổi</string>
+    <string name="toast_stopped">Đã tắt chữ nổi</string>
+    <string name="toast_need_permission">Hãy cấp quyền hiển thị trên ứng dụng khác trước</string>
+
+    <string name="noti_title">Text Nổi đang chạy</string>
+    <string name="noti_stop">Tắt</string>
+    <string name="channel_name">Chữ nổi</string>
+    <string name="channel_desc">Thông báo duy trì chữ nổi trên màn hình</string>
+    <string name="overlay_failed">Không thể hiển thị chữ nổi. Hãy cấp lại quyền.</string>
+    <string name="cd_edit">Chỉnh sửa</string>
+    <string name="cd_close">Tắt chữ nổi</string>
+    <string name="cd_prev">Nội dung trước</string>
+    <string name="cd_next">Nội dung sau</string>
+    <string name="cd_delete_content">Xoá nội dung</string>
+    <string name="cd_move_up">Di chuyển lên</string>
+    <string name="cd_move_down">Di chuyển xuống</string>
+    <string name="menu_title">Menu</string>
+    <string name="menu_home">⌂ Trang chủ</string>
+    <string name="menu_add">＋ Thêm nội dung mới</string>
+    <string name="menu_pull">⬇ Tải về từ máy chủ</string>
+    <string name="menu_push">⬆ Lưu lên máy chủ</string>
+    <string name="menu_marquee">Chạy chữ liên tục: Bật / Tắt</string>
+    <string name="menu_reset">Đặt lại mặc định</string>
+    <string name="menu_help">Hướng dẫn sử dụng</string>
+    <string name="menu_about">Giới thiệu Text Nổi</string>
+    <string name="menu_reset_done">Đã đặt lại mặc định</string>
+    <string name="menu_help_text">1. Nhập nội dung, bấm ＋ Thêm nội dung.
+2. Chỉnh cỡ chữ, màu chữ, màu nền, độ đậm nền, tốc độ chạy chữ.
+3. Bấm BẬT CHỮ NỔI, cấp quyền “Hiển thị trên ứng dụng khác” nếu được hỏi.
+4. Kéo chữ để di chuyển, chạm vào chữ để đổi nội dung, sửa hoặc tắt.</string>
+    <string name="menu_about_text">Text Nổi 1.0 — Hiển thị chữ nổi trên mọi ứng dụng.</string>
+    <string name="menu_vocab">Từ vựng</string>
+    <string name="menu_danhmuc">▤ Danh mục</string>
+    <string name="category_title">Danh mục</string>
+    <string name="category_subtitle">Danh sách bài học</string>
+    <string name="category_back">Quay lại màn hình chính</string>
+    <string name="category_count">%1$d bài</string>
+    <string name="lesson_title">Bài %1$d</string>
+    <string name="vocab_title">Từ vựng</string>
+    <string name="vocab_subtitle">Từ vựng Nhật — Việt, đồng bộ bảng vocabulary</string>
+    <string name="vocab_back">Quay lại màn hình chính</string>
+    <string name="vocab_search_hint">Tìm từ hoặc nghĩa…</string>
+    <string name="vocab_add_title">Thêm từ mới</string>
+    <string name="vocab_hint_word">Từ, ví dụ: こんにちは</string>
+    <string name="vocab_hint_reading">Cách đọc, ví dụ: konnichiwa</string>
+    <string name="vocab_hint_meaning">Nghĩa, ví dụ: Xin chào</string>
+    <string name="vocab_add">＋ Thêm từ</string>
+    <string name="vocab_float">Hiện nổi</string>
+    <string name="vocab_empty">Chưa có từ nào. Thêm từ mới hoặc bấm Tải về để lấy từ máy chủ.</string>
+    <string name="vocab_count">%1$d từ</string>
+    <string name="vocab_sync_title">Đồng bộ từ vựng</string>
+    <string name="vocab_sync_note">Đồng bộ bảng vocabulary riêng trong D1 textnoi — tách hẳn với danh sách chữ nổi. “Lưu lên” ghi danh sách từ lên máy chủ; “Tải về” thay danh sách từ bằng dữ liệu máy chủ.</string>
+    <string name="vocab_pulled">Đã tải %1$d từ từ máy chủ</string>
+    <string name="vocab_pushed">Đã lưu %1$d từ lên máy chủ</string>
+    <string name="vocab_need_word">Nhập từ cần thêm</string>
+    <string name="vocab_float_started">Đang hiện nổi: %1$s</string>
+    <string name="vocab_open_all">Xem tất cả từ vựng</string>
+    <string name="vocab_preview_empty">Chưa có từ nào. Mở Từ vựng để tải về.</string>
+</resources>
