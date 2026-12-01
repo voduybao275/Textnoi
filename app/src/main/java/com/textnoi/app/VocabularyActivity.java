@@ -97,6 +97,7 @@ public class VocabularyActivity extends Activity {
         findViewById(R.id.menu_reset).setOnClickListener(v -> goToMain("reset"));
         findViewById(R.id.menu_help).setOnClickListener(v -> goToMain("help"));
         findViewById(R.id.menu_about).setOnClickListener(v -> goToMain("about"));
+        findViewById(R.id.menu_update).setOnClickListener(v -> goToMain("update"));
         btnAdd.setOnClickListener(v -> addWord());
         btnPull.setOnClickListener(v -> pullFromServer());
         btnPush.setOnClickListener(v -> pushToServer());

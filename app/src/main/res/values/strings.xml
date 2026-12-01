@@ -66,7 +66,20 @@
 2. Chỉnh cỡ chữ, màu chữ, màu nền, độ đậm nền, tốc độ chạy chữ.
 3. Bấm BẬT CHỮ NỔI, cấp quyền “Hiển thị trên ứng dụng khác” nếu được hỏi.
 4. Kéo chữ để di chuyển, chạm vào chữ để đổi nội dung, sửa hoặc tắt.</string>
-    <string name="menu_about_text">Text Nổi 1.0 — Hiển thị chữ nổi trên mọi ứng dụng.</string>
+    <string name="menu_about_text">Text Nổi 1.1 — Hiển thị chữ nổi trên mọi ứng dụng.</string>
+    <string name="menu_update">⇪ Cập nhật ứng dụng</string>
+    <string name="update_title">Có phiên bản mới %1$s</string>
+    <string name="update_message_default">Đã có phiên bản %1$s trên GitHub. Cập nhật ngay để dùng bản mới nhất.</string>
+    <string name="update_now">Cập nhật</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_latest">Đã là bản mới nhất</string>
+    <string name="update_error">Không kiểm tra được cập nhật: %1$s</string>
+    <string name="update_error_no_info">Máy chủ chưa có thông tin phiên bản</string>
+    <string name="update_downloading">Đang tải bản mới…</string>
+    <string name="update_download_title">Đang tải Text Nổi %1$s</string>
+    <string name="update_download_failed">Tải bản mới thất bại, thử lại sau.</string>
+    <string name="update_not_new">File trên GitHub chưa phải bản mới, thử lại sau khi APK mới được tải lên.</string>
+    <string name="update_need_install_permission">Hãy bật “Cho phép cài đặt ứng dụng không xác định” cho Text Nổi, rồi quay lại bấm Cập nhật.</string>
     <string name="menu_vocab">Từ vựng</string>
     <string name="menu_danhmuc">▤ Danh mục</string>
     <string name="category_title">Danh mục</string>

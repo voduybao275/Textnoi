@@ -55,6 +55,7 @@ public class CategoryActivity extends Activity {
         findViewById(R.id.menu_reset).setOnClickListener(v -> goToMain("reset"));
         findViewById(R.id.menu_help).setOnClickListener(v -> goToMain("help"));
         findViewById(R.id.menu_about).setOnClickListener(v -> goToMain("about"));
+        findViewById(R.id.menu_update).setOnClickListener(v -> goToMain("update"));
     }
 
     private void toggleMenu() {

@@ -195,6 +195,17 @@
                 android:text="@string/menu_about"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/menu_update"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="14dp"
+                android:text="@string/menu_update"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
         </LinearLayout>
 
         <LinearLayout

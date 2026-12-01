@@ -163,6 +163,7 @@ public class MainActivity extends Activity {
         updateToggle();
         refreshPermissionHint();
         handleMenuAction(getIntent().getStringExtra("menu_action"));
+        UpdateChecker.checkOnLaunch(this);
     }
 
     @Override
@@ -202,6 +203,9 @@ public class MainActivity extends Activity {
             case "about":
                 showAbout();
                 break;
+            case "update":
+                UpdateChecker.checkManually(this);
+                break;
             default:
                 break;
         }
@@ -225,6 +229,7 @@ public class MainActivity extends Activity {
         refreshContent();
         updateToggle();
         refreshPermissionHint();
+        UpdateChecker.resumePending(this);
     }
 
     @Override
@@ -309,6 +314,8 @@ public class MainActivity extends Activity {
         findViewById(R.id.menu_reset).setOnClickListener(v -> resetDefaults());
         findViewById(R.id.menu_help).setOnClickListener(v -> showHelp());
         findViewById(R.id.menu_about).setOnClickListener(v -> showAbout());
+        findViewById(R.id.menu_update).setOnClickListener(v ->
+                UpdateChecker.checkManually(this));
         btnToggle.setOnClickListener(v -> onToggleClicked());
         findViewById(R.id.btn_vocab_open_all).setOnClickListener(v ->
                 startActivity(new Intent(this, VocabularyActivity.class)));
