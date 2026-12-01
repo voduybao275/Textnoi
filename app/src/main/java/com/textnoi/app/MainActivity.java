@@ -538,7 +538,11 @@ public class MainActivity extends Activity {
     }
 
     private void selectContent(int index) {
+        // Chọn mục ở trang chủ thì bỏ từ vựng đang hiện nổi để hiện đúng text đó.
+        Prefs.clearFloatOverride(this);
         if (index == currentIndex) {
+            renderTextList();
+            updatePreview();
             return;
         }
         currentIndex = index;

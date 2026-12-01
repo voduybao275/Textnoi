@@ -66,7 +66,7 @@
 2. Chỉnh cỡ chữ, màu chữ, màu nền, độ đậm nền, tốc độ chạy chữ.
 3. Bấm BẬT CHỮ NỔI, cấp quyền “Hiển thị trên ứng dụng khác” nếu được hỏi.
 4. Kéo chữ để di chuyển, chạm vào chữ để đổi nội dung, sửa hoặc tắt.</string>
-    <string name="menu_about_text">Text Nổi 1.3 — Hiển thị chữ nổi trên mọi ứng dụng.</string>
+    <string name="menu_about_text">Text Nổi 1.4 — Hiển thị chữ nổi trên mọi ứng dụng.</string>
     <string name="menu_update">⇪ Cập nhật ứng dụng</string>
     <string name="update_title">Có phiên bản mới %1$s</string>
     <string name="update_message_default">Đã có phiên bản %1$s trên GitHub. Cập nhật ngay để dùng bản mới nhất.</string>
