@@ -9,7 +9,7 @@
 ## Danh sách menu (11 mục)
 1. ⌂ Trang chủ — quay về màn hình chính (đang ở màn hình chính thì ở nguyên đó)
 2. ＋ Thêm nội dung mới — thêm 1 nội dung mới và chọn nó để sửa
-3. Từ vựng — mở màn hình Từ vựng Nhật — Việt riêng: danh sách từ + cách đọc + nghĩa, tìm kiếm (theo từ, cách đọc hoặc nghĩa), thêm/xoá, bấm Hiện nổi để hiện từ đó lên màn hình; đồng bộ bảng vocabulary riêng trong D1 textnoi (nút Tải về / Lưu lên trong màn hình Từ vựng). 10 từ Nhật mẫu đã có sẵn trên máy chủ. Màn hình chính cũng có mục Từ vựng chung hiện 5 từ mới nhất (nội dung tự cập nhật khi quay lại màn hình chính); bấm vào 1 từ để hiện nổi từ đó, bấm Xem tất cả để mở màn hình Từ vựng.
+3. Từ vựng — mở màn hình Từ vựng Nhật — Việt riêng: danh sách từ + cách đọc + nghĩa, tìm kiếm (theo từ, cách đọc hoặc nghĩa), thêm/xoá, bấm Hiện nổi để hiện từ đó lên màn hình (từ đang hiện nổi thì nút thành Tắt nổi để tắt); đồng bộ bảng vocabulary riêng trong D1 textnoi (nút Tải về / Lưu lên trong màn hình Từ vựng). 10 từ Nhật mẫu đã có sẵn trên máy chủ. Màn hình chính cũng có mục Từ vựng chung hiện 5 từ mới nhất (nội dung tự cập nhật khi quay lại màn hình chính); bấm vào 1 từ để hiện nổi từ đó, bấm Xem tất cả để mở màn hình Từ vựng.
 4. ▤ Danh mục — mở màn hình Danh mục: danh sách Bài 1–Bài 25, bấm vào 1 bài sẽ mở màn hình Từ vựng của bài đó.
 5. ⬇ Tải về từ máy chủ — gọi `pullFromServer()` có sẵn
 6. ⬆ Lưu lên máy chủ — gọi `pushToServer()` có sẵn

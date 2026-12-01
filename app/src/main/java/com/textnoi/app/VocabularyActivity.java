@@ -2,6 +2,7 @@ package com.textnoi.app;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -49,10 +50,21 @@ public class VocabularyActivity extends Activity {
     private String filter = "";
     private boolean syncBusy;
 
+    // Từ đang hiện nổi bị tắt từ ngoài (bấm ‹ › trên overlay): danh sách
+    // vẽ lại để nút của từ đó về lại "Hiện nổi".
+    private final SharedPreferences.OnSharedPreferenceChangeListener prefsListener =
+            (prefs, key) -> {
+                if (Prefs.KEY_FLOAT_OVERRIDE.equals(key)) {
+                    runOnUiThread(this::renderVocabList);
+                }
+            };
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_vocabulary);
+
+        Prefs.get(this).registerOnSharedPreferenceChangeListener(prefsListener);
 
         lesson = getIntent().getIntExtra("lesson", 0);
         titleView = findViewById(R.id.label_vocab_title);
@@ -123,6 +135,12 @@ public class VocabularyActivity extends Activity {
         }
     }
 
+    @Override
+    protected void onDestroy() {
+        Prefs.get(this).unregisterOnSharedPreferenceChangeListener(prefsListener);
+        super.onDestroy();
+    }
+
     private void toggleMenu() {
         menuOpen = !menuOpen;
         menuPanel.setVisibility(menuOpen ? View.VISIBLE : View.GONE);
@@ -180,22 +198,31 @@ public class VocabularyActivity extends Activity {
     }
 
     private void deleteWord(int index) {
+        VocabApi.Item removed = items.get(index);
+        if (floatTextOf(removed).equals(Prefs.getFloatOverride(this))) {
+            Prefs.clearFloatOverride(this);
+        }
         items.remove(index);
         Prefs.setVocab(this, lesson, items);
         renderVocabList();
+    }
+
+    // Chuỗi overlay hiển thị cho từ này — dùng để so sánh với override
+    // đang lưu, biết từ nào đang hiện nổi.
+    private static String floatTextOf(VocabApi.Item item) {
+        String shown = item.reading.isEmpty()
+                ? item.word
+                : item.word + " (" + item.reading + ")";
+        return item.meaning.isEmpty()
+                ? shown
+                : shown + " \u2014 " + item.meaning;
     }
 
     // Hiện nổi từ này: overlay sẽ hiển thị "từ — nghĩa" thay cho nội dung
     // đang chọn; bấm ‹ › trên overlay sẽ quay lại danh sách chữ nổi.
     private void floatWord(int index) {
         VocabApi.Item item = items.get(index);
-        String shown = item.reading.isEmpty()
-                ? item.word
-                : item.word + " (" + item.reading + ")";
-        String text = item.meaning.isEmpty()
-                ? shown
-                : shown + " \u2014 " + item.meaning;
-        Prefs.setFloatOverride(this, text);
+        Prefs.setFloatOverride(this, floatTextOf(item));
         if (!OverlayService.isRunning()) {
             if (!Settings.canDrawOverlays(this)) {
                 Toast.makeText(this, R.string.toast_need_permission, Toast.LENGTH_SHORT).show();
@@ -211,8 +238,16 @@ public class VocabularyActivity extends Activity {
                 startService(intent);
             }
         }
+        renderVocabList();
         Toast.makeText(this, getString(R.string.vocab_float_started, item.word),
                 Toast.LENGTH_SHORT).show();
+    }
+
+    // Tắt nổi: overlay quay lại danh sách chữ nổi đang chọn.
+    private void unfloatWord() {
+        Prefs.clearFloatOverride(this);
+        renderVocabList();
+        Toast.makeText(this, R.string.vocab_float_stopped, Toast.LENGTH_SHORT).show();
     }
 
     private void pullFromServer() {
@@ -368,11 +403,19 @@ public class VocabularyActivity extends Activity {
         floatButton.setMinHeight(dp(32));
         floatButton.setPadding(dp(10), 0, dp(10), 0);
         floatButton.setStateListAnimator(null);
-        floatButton.setText(R.string.vocab_float);
+        // Từ đang hiện nổi thì nút thành "Tắt nổi" để tắt.
+        String currentOverride = Prefs.getFloatOverride(this);
+        boolean isFloating = currentOverride != null
+                && currentOverride.equals(floatTextOf(item));
+        floatButton.setText(isFloating ? R.string.vocab_unfloat : R.string.vocab_float);
         floatButton.setAllCaps(false);
         floatButton.setTextColor(getColor(R.color.primary));
         floatButton.setTextSize(13);
-        floatButton.setOnClickListener(v -> floatWord(index));
+        if (isFloating) {
+            floatButton.setOnClickListener(v -> unfloatWord());
+        } else {
+            floatButton.setOnClickListener(v -> floatWord(index));
+        }
         topRow.addView(floatButton);
 
         ImageButton delete = new ImageButton(this);

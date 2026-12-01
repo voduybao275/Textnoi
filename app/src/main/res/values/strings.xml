@@ -97,6 +97,7 @@
     <string name="vocab_hint_meaning">Nghĩa, ví dụ: Xin chào</string>
     <string name="vocab_add">＋ Thêm từ</string>
     <string name="vocab_float">Hiện nổi</string>
+    <string name="vocab_unfloat">Tắt nổi</string>
     <string name="vocab_empty">Chưa có từ nào. Thêm từ mới hoặc bấm Tải về để lấy từ máy chủ.</string>
     <string name="vocab_count">%1$d từ</string>
     <string name="vocab_sync_title">Đồng bộ từ vựng</string>
@@ -105,6 +106,7 @@
     <string name="vocab_pushed">Đã lưu %1$d từ lên máy chủ</string>
     <string name="vocab_need_word">Nhập từ cần thêm</string>
     <string name="vocab_float_started">Đang hiện nổi: %1$s</string>
+    <string name="vocab_float_stopped">Đã tắt nổi</string>
     <string name="vocab_open_all">Xem tất cả từ vựng</string>
     <string name="vocab_preview_empty">Chưa có từ nào. Mở Từ vựng để tải về.</string>
 </resources>
