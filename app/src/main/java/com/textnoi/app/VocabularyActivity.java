@@ -201,6 +201,10 @@ public class VocabularyActivity extends Activity {
         VocabApi.Item removed = items.get(index);
         if (floatTextOf(removed).equals(Prefs.getFloatOverride(this))) {
             Prefs.clearFloatOverride(this);
+        } else if (Prefs.getFloatVocabLesson(this) == lesson
+                && Prefs.getFloatVocabIndex(this) > index) {
+            // Xoá từ đứng trước từ đang nổi: dời chỉ số từ đang nổi xuống 1.
+            Prefs.setFloatVocab(this, lesson, Prefs.getFloatVocabIndex(this) - 1);
         }
         items.remove(index);
         Prefs.setVocab(this, lesson, items);
@@ -223,6 +227,7 @@ public class VocabularyActivity extends Activity {
     private void floatWord(int index) {
         VocabApi.Item item = items.get(index);
         Prefs.setFloatOverride(this, floatTextOf(item));
+        Prefs.setFloatVocab(this, lesson, index);
         if (!OverlayService.isRunning()) {
             if (!Settings.canDrawOverlays(this)) {
                 Toast.makeText(this, R.string.toast_need_permission, Toast.LENGTH_SHORT).show();

@@ -28,6 +28,8 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import java.util.List;
 import android.widget.Toast;
 
 public class OverlayService extends Service implements SharedPreferences.OnSharedPreferenceChangeListener {
@@ -165,7 +167,26 @@ public class OverlayService extends Service implements SharedPreferences.OnShare
     }
 
     private void switchContent(int delta) {
-        // Bấm ‹ › trên overlay: quay lại danh sách chữ nổi.
+        // Đang hiện nổi từ vựng: bấm ‹ › chuyển sang từ trước/sau trong cùng bài.
+        int vocabLesson = Prefs.getFloatVocabLesson(this);
+        int vocabIndex = Prefs.getFloatVocabIndex(this);
+        if (vocabLesson >= 0 && vocabIndex >= 0) {
+            List<VocabApi.Item> vocab = Prefs.getVocab(this, vocabLesson);
+            if (vocab.size() >= 2 && vocabIndex < vocab.size()) {
+                int next = (vocabIndex + delta + vocab.size()) % vocab.size();
+                VocabApi.Item item = vocab.get(next);
+                String shown = item.reading.isEmpty()
+                        ? item.word
+                        : item.word + " (" + item.reading + ")";
+                String text = item.meaning.isEmpty() ? shown : shown + " \u2014 " + item.meaning;
+                Prefs.setFloatOverride(this, text);
+                Prefs.setFloatVocab(this, vocabLesson, next);
+                handler.removeCallbacks(hideControlsRunnable);
+                handler.postDelayed(hideControlsRunnable, 4000);
+                return;
+            }
+        }
+        // Không phải từ vựng (hoặc bài chỉ còn dưới 2 từ): quay lại danh sách chữ nổi.
         Prefs.clearFloatOverride(this);
         int count = Prefs.getTexts(this).size();
         if (count < 2) {

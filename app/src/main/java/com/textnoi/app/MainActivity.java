@@ -650,12 +650,12 @@ public class MainActivity extends Activity {
         vocabPreviewList.removeAllViews();
         int shown = Math.min(vocab.size(), VOCAB_PREVIEW_MAX);
         for (int i = 0; i < shown; i++) {
-            vocabPreviewList.addView(createVocabPreviewRow(vocab.get(i)));
+            vocabPreviewList.addView(createVocabPreviewRow(i, vocab.get(i)));
         }
         vocabPreviewEmpty.setVisibility(vocab.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
-    private View createVocabPreviewRow(VocabApi.Item item) {
+    private View createVocabPreviewRow(int index, VocabApi.Item item) {
         TextView row = new TextView(this);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
@@ -673,16 +673,17 @@ public class MainActivity extends Activity {
         row.setTextColor(getColor(R.color.text_primary));
         row.setPadding(dp(12), dp(10), dp(12), dp(10));
         row.setBackgroundResource(R.drawable.bg_field);
-        row.setOnClickListener(v -> floatVocabWord(item));
+        row.setOnClickListener(v -> floatVocabWord(index, item));
         return row;
     }
 
-    private void floatVocabWord(VocabApi.Item item) {
+    private void floatVocabWord(int index, VocabApi.Item item) {
         String shown = item.reading.isEmpty()
                 ? item.word
                 : item.word + " (" + item.reading + ")";
         String text = item.meaning.isEmpty() ? shown : shown + " \u2014 " + item.meaning;
         Prefs.setFloatOverride(this, text);
+        Prefs.setFloatVocab(this, 0, index);
         if (!OverlayService.isRunning()) {
             if (!Settings.canDrawOverlays(this)) {
                 Toast.makeText(this, R.string.toast_need_permission, Toast.LENGTH_SHORT).show();

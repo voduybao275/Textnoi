@@ -26,6 +26,8 @@ final class Prefs {
     static final String KEY_SPEED = "speed";
     static final String KEY_VOCAB = "vocab_items";
     static final String KEY_FLOAT_OVERRIDE = "float_override";
+    static final String KEY_FLOAT_VOCAB_LESSON = "float_vocab_lesson";
+    static final String KEY_FLOAT_VOCAB_INDEX = "float_vocab_index";
     static final String KEY_X = "pos_x";
     static final String KEY_Y = "pos_y";
 
@@ -163,7 +165,27 @@ final class Prefs {
     }
 
     static void clearFloatOverride(Context context) {
-        get(context).edit().remove(KEY_FLOAT_OVERRIDE).apply();
+        get(context).edit()
+                .remove(KEY_FLOAT_OVERRIDE)
+                .remove(KEY_FLOAT_VOCAB_LESSON)
+                .remove(KEY_FLOAT_VOCAB_INDEX)
+                .apply();
+    }
+
+    // Bài và vị trí của từ vựng đang hiện nổi (-1 = không phải từ vựng).
+    static void setFloatVocab(Context context, int lesson, int index) {
+        get(context).edit()
+                .putInt(KEY_FLOAT_VOCAB_LESSON, lesson)
+                .putInt(KEY_FLOAT_VOCAB_INDEX, index)
+                .apply();
+    }
+
+    static int getFloatVocabLesson(Context context) {
+        return get(context).getInt(KEY_FLOAT_VOCAB_LESSON, -1);
+    }
+
+    static int getFloatVocabIndex(Context context) {
+        return get(context).getInt(KEY_FLOAT_VOCAB_INDEX, -1);
     }
 
     static String getFloatText(Context context) {
