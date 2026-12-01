@@ -10,6 +10,15 @@ set "OUT=%ROOT%\TextNoi.apk"
 
 cd /d "%ROOT%"
 
+rem Giai ma keystore debug dung chung (de CI va may nay ky giong nhau).
+if not exist "%ROOT%\keystore\debug.keystore" (
+    if exist "%ROOT%\keystore\debug.keystore.b64" (
+        echo Giai ma keystore debug dung chung...
+        certutil -decode "%ROOT%\keystore\debug.keystore.b64" "%ROOT%\keystore\debug.keystore" >nul
+        if errorlevel 1 echo [WARNING] Khong giai ma duoc keystore, se dung keystore mac dinh cua may.
+    )
+)
+
 if not exist "%JAVA_HOME%\bin\java.exe" (
     echo [ERROR] Khong tim thay JDK tai %JAVA_HOME%
     goto :fail
