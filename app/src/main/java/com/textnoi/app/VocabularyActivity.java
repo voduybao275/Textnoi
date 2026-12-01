@@ -243,9 +243,12 @@ public class VocabularyActivity extends Activity {
                 Toast.LENGTH_SHORT).show();
     }
 
-    // Tắt nổi: overlay quay lại danh sách chữ nổi đang chọn.
+    // Tắt nổi: tắt hẳn chữ nổi, không hiện lại danh sách chữ nổi.
     private void unfloatWord() {
         Prefs.clearFloatOverride(this);
+        if (OverlayService.isRunning()) {
+            stopService(new Intent(this, OverlayService.class));
+        }
         renderVocabList();
         Toast.makeText(this, R.string.vocab_float_stopped, Toast.LENGTH_SHORT).show();
     }

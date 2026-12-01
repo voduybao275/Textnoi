@@ -10,8 +10,8 @@ android {
         applicationId "com.textnoi.app"
         minSdk 23
         targetSdk 34
-        versionCode 3
-        versionName "1.2"
+        versionCode 4
+        versionName "1.3"
     }
 
     // Sign debug builds with the shared debug keystore (keystore/debug.keystore,
